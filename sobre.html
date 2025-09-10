@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - Estetify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Estetify</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="planos.html">Planos</a>
+      <a href="sobre.html" class="active">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section fade-in">
+      <h2>Sobre Nós</h2>
+      <p>O Estetify nasceu com a missão de modernizar a forma como salões, barbearias e clínicas de estética gerenciam seu dia a dia.</p>
+      <p>Nosso time é apaixonado por tecnologia e beleza, e acredita que juntas elas podem transformar experiências tanto para clientes quanto para profissionais.</p>
+      <p>Com inovação, simplicidade e foco no usuário, oferecemos soluções que fazem a diferença.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Estetify. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Script para fade-in ao rolar -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const faders = document.querySelectorAll('.fade-in');
+
+      const appearOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('appear');
+          observer.unobserve(entry.target);
+        });
+      }, appearOptions);
+
+      faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+      });
+    });
+  </script>
+
+</body>
+</html>
